@@ -1,0 +1,932 @@
+/* --- bs-stage Atmospheric Theatrical Backstage Backdrop (Pure 7-bit ASCII) --- */
+
+body[data-daily-backdrop="bs-stage"] #daily-backdrop,
+#daily-backdrop[data-backdrop="bs-stage"] {
+  background-color: #0c0b14;
+  background-image:
+    radial-gradient(circle at 22% 14%, rgba(245, 158, 11, 0.14) 0%, rgba(245, 158, 11, 0) 46%),
+    radial-gradient(circle at 82% 24%, rgba(190, 18, 60, 0.12) 0%, rgba(190, 18, 60, 0) 48%),
+    radial-gradient(circle at 50% 80%, rgba(34, 211, 238, 0.11) 0%, rgba(34, 211, 238, 0) 52%),
+    linear-gradient(180deg, #121020 0%, #0c0b14 100%);
+}
+
+@keyframes bsSpotlightDrift {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.96);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.05);
+    opacity: 0.65;
+  }
+}
+
+body[data-daily-backdrop="bs-stage"] #daily-backdrop::before,
+#daily-backdrop[data-backdrop="bs-stage"]::before,
+body[data-daily-backdrop="bs-stage"] #daily-backdrop::after,
+#daily-backdrop[data-backdrop="bs-stage"]::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  animation: bsSpotlightDrift 16s ease-in-out infinite;
+}
+
+body[data-daily-backdrop="bs-stage"] #daily-backdrop::before,
+#daily-backdrop[data-backdrop="bs-stage"]::before {
+  left: 24%;
+  top: 26%;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(251, 191, 36, 0.12);
+}
+
+body[data-daily-backdrop="bs-stage"] #daily-backdrop::after,
+#daily-backdrop[data-backdrop="bs-stage"]::after {
+  left: 76%;
+  top: 70%;
+  width: 480px;
+  height: 480px;
+  border: 1px solid rgba(34, 211, 238, 0.12);
+  animation-delay: -8s;
+}
+
+/* --- Playfield Root --- */
+
+.bs-root {
+  --bs-panel-bg: #151424;
+  --bs-panel-border: #3a3454;
+  --bs-ink: #f8fafc;
+  --bs-muted: #e2e8f0;
+  --bs-brass: #fbbf24;
+  --bs-cyan: #22d3ee;
+  --bs-coral: #fb7185;
+  --bs-emerald: #34d399;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  color: var(--bs-ink);
+  background: transparent;
+  padding: 0;
+}
+
+.bs-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --- Flat Top Meter & Status Bar --- */
+
+.bs-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.bs-brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.bs-header-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.bs-header-emblem svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bs-meters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.bs-meter-flips,
+.bs-meter-doors {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--bs-ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.bs-meter-flips[data-over-par="true"] {
+  color: #fde68a;
+}
+
+.bs-meter-doors[data-has-open="true"] {
+  color: #67e8f9;
+}
+
+.bs-status-line {
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--bs-muted);
+  background: #171528;
+  border: 1px solid #3c3658;
+}
+
+.bs-status-line[data-tone="solved"] {
+  background: #064e3b;
+  border-color: #34d399;
+  color: #ecfdf5;
+  font-weight: 700;
+}
+
+/* --- Reveal & Hint Banners --- */
+
+.bs-reveal-banner {
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: #064e3b;
+  border: 1.5px solid #34d399;
+  color: #ecfdf5;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.bs-inline-hint {
+  margin: 0;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: #2f1f07;
+  border-left: 3px solid #fbbf24;
+  color: #fef3c7;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.bs-reveal-banner[hidden],
+.bs-inline-hint[hidden],
+.bs-hint-badge[hidden] {
+  display: none !important;
+}
+
+/* --- Backstage Switchboard Console --- */
+
+.bs-console {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  padding: 12px 12px 10px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #1a182b 0%, #121120 100%);
+  border: 1.5px solid #4a3f66;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.bs-root[data-bs-revealing="true"] .bs-console {
+  border-color: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.45), 0 0 30px rgba(34, 211, 238, 0.35);
+}
+
+/* --- Switch Bank --- */
+
+.bs-switch-bank {
+  display: grid;
+  grid-template-columns: repeat(var(--bs-switch-count, 3), minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+
+.bs-switch-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 68px;
+  padding: 7px 6px;
+  border-radius: 10px;
+  border: 1.5px solid #524b73;
+  background: #201e33;
+  color: #f8fafc;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 90ms ease;
+}
+
+.bs-switch-btn:hover:not(:disabled) {
+  border-color: #fbbf24;
+  background: #2b2742;
+}
+
+.bs-switch-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.bs-switch-btn:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.bs-switch-btn[data-active="true"] {
+  background: #452307;
+  border-color: #fbbf24;
+  color: #fef3c7;
+  box-shadow: 0 0 0 1.5px rgba(251, 191, 36, 0.45), inset 0 0 14px rgba(251, 191, 36, 0.22);
+}
+
+.bs-switch-btn:disabled {
+  cursor: default;
+  opacity: 0.88;
+}
+
+.bs-switch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 4px;
+}
+
+.bs-switch-id {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.bs-switch-key {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.bs-switch-rocker {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #111827;
+  border: 1px solid #475569;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #f1f5f9;
+}
+
+.bs-switch-btn[data-active="true"] .bs-switch-rocker {
+  background: #fbbf24;
+  border-color: #fef08a;
+  color: #0f172a;
+}
+
+.bs-switch-thumb {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #94a3b8;
+}
+
+.bs-switch-btn[data-active="true"] .bs-switch-thumb {
+  background: #0f172a;
+}
+
+.bs-switch-doors {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bs-switch-btn[data-active="true"] .bs-switch-doors {
+  color: #fde68a;
+}
+
+/* --- SVG Circuit Trace Wires --- */
+
+.bs-wiring-svg {
+  width: 100%;
+  height: 56px;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.bs-wire-glow {
+  fill: none;
+  stroke: #22d3ee;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.bs-wire-path {
+  fill: none;
+  stroke: #94a3b8;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.78;
+  transition: stroke 150ms ease, opacity 150ms ease, stroke-width 150ms ease;
+}
+
+.bs-wire-group[data-active="true"] .bs-wire-path {
+  stroke: #38bdf8;
+  stroke-width: 2.8;
+  opacity: 0.96;
+}
+
+.bs-wire-group[data-active="true"] .bs-wire-glow {
+  opacity: 0.22;
+}
+
+@keyframes bsWirePulse {
+  0% {
+    stroke-dashoffset: 36;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.92;
+  }
+}
+
+.bs-wire-group[data-pulsing="true"] .bs-wire-path {
+  stroke: #fde047;
+  stroke-width: 3.4;
+  stroke-dasharray: 10 6;
+  opacity: 1;
+  animation: bsWirePulse 250ms linear;
+}
+
+.bs-wire-group[data-pulsing="true"] .bs-wire-glow {
+  stroke: #fbbf24;
+  opacity: 0.45;
+}
+
+/* --- Stage Door Arches --- */
+
+.bs-doors-row {
+  display: grid;
+  grid-template-columns: repeat(var(--bs-door-count, 4), minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+.bs-door-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 3px 5px;
+  border-radius: 10px;
+  border: 1.5px solid #353b57;
+  background: #121726;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.bs-door-card[data-open="true"] {
+  background: #082f44;
+  border-color: #22d3ee;
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.28);
+}
+
+.bs-door-card[data-spotlight="true"] {
+  background: #064e3b;
+  border-color: #6ee7b7;
+  box-shadow: 0 0 0 2px #34d399, 0 0 22px rgba(52, 211, 153, 0.55);
+}
+
+.bs-door-card[data-spotlight="true"] .bs-door-beam {
+  fill: #6ee7b7;
+  opacity: 0.58;
+}
+
+.bs-door-card[data-cancelled="true"] {
+  background: #2b1812;
+  border-color: #f59e0b;
+}
+
+.bs-door-card[data-stray="true"] {
+  background: #451a03;
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.55), 0 0 14px rgba(245, 158, 11, 0.4);
+}
+
+.bs-door-stray-badge {
+  position: absolute;
+  top: -8px;
+  right: 2px;
+  z-index: 6;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: #fbbf24;
+  color: #0f172a;
+  border: 1px solid #92400e;
+  font-size: 0.58rem;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.bs-door-stray-badge[hidden] {
+  display: none !important;
+}
+
+.bs-door-card[data-hint-target="true"] {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 2.5px #fbbf24;
+}
+
+.bs-door-num {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  line-height: 1;
+}
+
+.bs-door-svg {
+  width: 34px;
+  height: 36px;
+  display: block;
+}
+
+.bs-door-beam {
+  fill: #22d3ee;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.bs-door-card[data-open="true"] .bs-door-beam {
+  opacity: 0.35;
+}
+
+.bs-door-arch-frame {
+  fill: #0b1120;
+  stroke: #475569;
+  stroke-width: 2;
+  transition: stroke 160ms ease;
+}
+
+.bs-door-card[data-open="true"] .bs-door-arch-frame {
+  stroke: #67e8f9;
+}
+
+.bs-door-card[data-cancelled="true"] .bs-door-arch-frame {
+  stroke: #fbbf24;
+}
+
+.bs-door-leaf-shut {
+  fill: #1e293b;
+  stroke: #64748b;
+  stroke-width: 1.2;
+  transition: opacity 150ms ease;
+}
+
+.bs-door-knob {
+  fill: #fbbf24;
+  transition: opacity 150ms ease;
+}
+
+.bs-door-card[data-open="true"] .bs-door-leaf-shut,
+.bs-door-card[data-open="true"] .bs-door-knob {
+  opacity: 0;
+}
+
+.bs-door-wing-left,
+.bs-door-wing-right {
+  fill: #0284c7;
+  stroke: #a5f3fc;
+  stroke-width: 1;
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.bs-door-card[data-open="true"] .bs-door-wing-left,
+.bs-door-card[data-open="true"] .bs-door-wing-right {
+  opacity: 0.95;
+}
+
+.bs-door-badge {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #1e293b;
+  color: #f1f5f9;
+  font-size: 0.625rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.bs-door-card[data-open="true"] .bs-door-badge {
+  background: #67e8f9;
+  color: #082f49;
+}
+
+.bs-door-card[data-cancelled="true"] .bs-door-badge {
+  background: #fbbf24;
+  color: #0f172a;
+}
+
+/* --- Candidate Backstage Routes --- */
+
+.bs-routes-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.bs-routes-heading {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: #fde68a;
+}
+
+.bs-route-strip {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  background: #171528;
+  border: 1.5px solid #393256;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.bs-route-strip[data-clean="true"] {
+  background: #064e3b;
+  border-color: #34d399;
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.35);
+}
+
+.bs-route-strip[data-spotlight="true"] {
+  background: #047857;
+  border-color: #fde047;
+  box-shadow: 0 0 0 2.5px #fbbf24, 0 0 24px rgba(52, 211, 153, 0.55);
+}
+
+.bs-route-strip[data-hint-target="true"] {
+  border-color: #fbbf24;
+  box-shadow: 0 0 0 2.5px #fbbf24;
+}
+
+.bs-route-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.bs-route-name {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.bs-route-doors {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bs-route-door-pill {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #232038;
+  border: 1px solid #4c456e;
+  color: #e2e8f0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.bs-route-door-pill[data-open="true"] {
+  background: #0e7490;
+  border-color: #67e8f9;
+  color: #ecfeff;
+}
+
+.bs-route-verdict {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #232038;
+  color: #f1f5f9;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bs-route-strip[data-has-stray="true"] .bs-route-verdict {
+  background: #4c0519;
+  border: 1px solid #fb7185;
+  color: #ffe4e6;
+}
+
+.bs-route-strip[data-clean="true"] .bs-route-verdict {
+  background: #6ee7b7;
+  color: #064e3b;
+  font-weight: 800;
+}
+
+/* --- Hint Badges (WCAG 1.4.1) --- */
+
+.bs-hint-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: #fbbf24;
+  color: #0f172a;
+  font-size: 0.625rem;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.bs-door-hint-badge {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+/* --- Mobile 390px First-Viewport Fit --- */
+
+@media (max-width: 639px) {
+  .bs-root {
+    gap: 5px;
+  }
+
+  .bs-top-bar {
+    gap: 4px 8px;
+  }
+
+  .bs-meter-flips,
+  .bs-meter-doors {
+    font-size: 0.78rem;
+  }
+
+  .bs-status-line {
+    font-size: 0.74rem;
+    padding: 3px 8px;
+  }
+
+  .bs-console {
+    padding: 8px 6px 7px;
+  }
+
+  .bs-switch-bank {
+    gap: 4px;
+  }
+
+  .bs-switch-btn {
+    min-height: 58px;
+    padding: 5px 3px;
+    gap: 3px;
+    border-radius: 8px;
+  }
+
+  .bs-switch-id {
+    font-size: 0.92rem;
+  }
+
+  .bs-switch-rocker {
+    padding: 1px 5px;
+    font-size: 0.625rem;
+  }
+
+  .bs-switch-doors {
+    font-size: 0.66rem;
+  }
+
+  .bs-wiring-svg {
+    height: 36px;
+  }
+
+  .bs-wire-group[data-active="false"] .bs-wire-path {
+    stroke-width: 1.2;
+    stroke-dasharray: 3 4;
+    opacity: 0.18;
+  }
+
+  .bs-wiring-svg[data-has-active="true"] .bs-wire-group[data-active="false"] .bs-wire-path {
+    opacity: 0.1;
+  }
+
+  .bs-wire-group[data-active="true"] .bs-wire-path {
+    stroke-width: 2.8;
+    opacity: 0.96;
+  }
+
+  .bs-doors-row {
+    gap: 3px;
+  }
+
+  .bs-door-card {
+    padding: 4px 2px;
+    border-radius: 7px;
+    gap: 2px;
+  }
+
+  .bs-door-svg {
+    width: 26px;
+    height: 28px;
+  }
+
+  .bs-door-badge {
+    font-size: 0.56rem;
+    padding: 1px 3px;
+  }
+
+  .bs-routes-panel {
+    gap: 4px;
+  }
+
+  .bs-routes-heading {
+    font-size: 0.72rem;
+    line-height: 1.2;
+  }
+
+  .bs-route-strip {
+    padding: 5px 8px;
+    gap: 4px 6px;
+  }
+
+  .bs-route-name {
+    font-size: 0.8rem;
+  }
+
+  .bs-route-door-pill {
+    padding: 1px 4px;
+    font-size: 0.68rem;
+  }
+
+  .bs-route-verdict {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+  }
+}
+
+/* --- Opener SVG Animations --- */
+
+@keyframes bsOpPulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes bsOpStrayFlash {
+  0%, 100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.bs-op-pulse,
+.bs-op-beam {
+  animation: bsOpPulse 2.0s ease-in-out infinite;
+}
+
+.bs-op-stray,
+.bs-op-cancel {
+  animation: bsOpStrayFlash 1.8s ease-in-out infinite;
+}
+
+/* --- Reduced Motion: Calm Settles & Informative Opener Stills --- */
+
+:root[data-reduced-motion="true"] body[data-daily-backdrop="bs-stage"] #daily-backdrop::before,
+[data-reduced-motion="true"] body[data-daily-backdrop="bs-stage"] #daily-backdrop::before,
+:root[data-reduced-motion="true"] body[data-daily-backdrop="bs-stage"] #daily-backdrop::after,
+[data-reduced-motion="true"] body[data-daily-backdrop="bs-stage"] #daily-backdrop::after,
+:root[data-reduced-motion="true"] #daily-backdrop[data-backdrop="bs-stage"]::before,
+[data-reduced-motion="true"] #daily-backdrop[data-backdrop="bs-stage"]::before,
+:root[data-reduced-motion="true"] #daily-backdrop[data-backdrop="bs-stage"]::after,
+[data-reduced-motion="true"] #daily-backdrop[data-backdrop="bs-stage"]::after {
+  animation: none !important;
+  opacity: 0.4;
+}
+
+[data-reduced-motion="true"] .bs-switch-btn,
+[data-reduced-motion="true"] .bs-wire-path,
+[data-reduced-motion="true"] .bs-wire-glow,
+[data-reduced-motion="true"] .bs-door-card,
+[data-reduced-motion="true"] .bs-route-strip {
+  transition-duration: 0.01ms !important;
+}
+
+[data-reduced-motion="true"] .bs-wire-group[data-pulsing="true"] .bs-wire-path {
+  animation: none !important;
+}
+
+[data-reduced-motion="true"] .bs-reveal-banner {
+  opacity: 0;
+  transition: opacity 260ms ease-out !important;
+}
+
+[data-reduced-motion="true"] .bs-reveal-banner[data-visible="true"] {
+  opacity: 1;
+}
+
+[data-reduced-motion="true"] .bs-console {
+  transition: box-shadow 260ms ease-out, border-color 260ms ease-out !important;
+}
+
+:root[data-reduced-motion="true"] .bs-op-pulse,
+[data-reduced-motion="true"] .bs-op-pulse,
+:root[data-reduced-motion="true"] .bs-op-beam,
+[data-reduced-motion="true"] .bs-op-beam,
+:root[data-reduced-motion="true"] .bs-op-stray,
+[data-reduced-motion="true"] .bs-op-stray,
+:root[data-reduced-motion="true"] .bs-op-cancel,
+[data-reduced-motion="true"] .bs-op-cancel {
+  animation: none !important;
+  opacity: 0.94 !important;
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-daily-backdrop="bs-stage"] #daily-backdrop::before,
+  body[data-daily-backdrop="bs-stage"] #daily-backdrop::after,
+  #daily-backdrop[data-backdrop="bs-stage"]::before,
+  #daily-backdrop[data-backdrop="bs-stage"]::after {
+    animation: none !important;
+    opacity: 0.4;
+  }
+  .bs-switch-btn,
+  .bs-wire-path,
+  .bs-wire-glow,
+  .bs-door-card,
+  .bs-route-strip {
+    transition-duration: 0.01ms !important;
+  }
+  .bs-wire-group[data-pulsing="true"] .bs-wire-path {
+    animation: none !important;
+  }
+  .bs-reveal-banner {
+    opacity: 0;
+    transition: opacity 260ms ease-out !important;
+  }
+  .bs-reveal-banner[data-visible="true"] {
+    opacity: 1;
+  }
+  .bs-console {
+    transition: box-shadow 260ms ease-out, border-color 260ms ease-out !important;
+  }
+  .bs-op-pulse,
+  .bs-op-beam,
+  .bs-op-stray,
+  .bs-op-cancel {
+    animation: none !important;
+    opacity: 0.94 !important;
+    transform: none !important;
+  }
+}
