@@ -1,0 +1,572 @@
+/* Ice Cafe Slide (#34) -- Beveled Glacial Tabletop Rink (7-bit ASCII) */
+
+body[data-daily-backdrop="ic-cafe"] #daily-backdrop,
+#daily-backdrop[data-backdrop="ic-cafe"],
+.daily-backdrop-layer[data-backdrop="ic-cafe"] {
+  background:
+    radial-gradient(circle at 20% 12%, rgba(125, 211, 252, 0.2), transparent 46%),
+    radial-gradient(circle at 82% 18%, rgba(251, 191, 36, 0.12), transparent 42%),
+    linear-gradient(180deg, #eaf6fc 0%, #f5f9fc 60%, #f8f4ef 100%);
+}
+
+.ic-root {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.ic-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ic-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 9px;
+}
+
+.ic-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font: 750 0.84rem/1.2 var(--daily-mono, ui-monospace, monospace);
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.ic-pill--phase[data-phase="place"] {
+  border-color: #f87171;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.ic-pill--phase[data-phase="slide"] {
+  border-color: #38bdf8;
+  background: #f0f9ff;
+  color: #075985;
+}
+
+.ic-pill--phase[data-phase="solved"] {
+  border-color: #10b981;
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.ic-pill--stars[data-all-lit="true"] {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.ic-pill--tilts[data-over-par="true"] {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.ic-status {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.4;
+  color: #1e293b;
+  min-height: 1.4em;
+}
+
+.ic-hint-box {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fffbeb;
+  border: 1px solid #f59e0b;
+  border-left: 4px solid #d97706;
+  color: #78350f;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.ic-hint-box[hidden] {
+  display: none;
+}
+
+/* Main Board + Controls Layout */
+.ic-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  gap: 16px;
+  align-items: start;
+}
+
+/* Espresso Walnut Counter Frame */
+.ic-tray-frame {
+  padding: 12px;
+  border-radius: 20px;
+  background:
+    repeating-linear-gradient(
+      6deg,
+      rgba(255, 220, 175, 0.05) 0px,
+      rgba(255, 220, 175, 0.05) 3px,
+      transparent 3px,
+      transparent 10px
+    ),
+    linear-gradient(145deg, #603c27 0%, #412517 55%, #2c180e 100%);
+  border: 2px solid #211109;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 224, 185, 0.24),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+    0 14px 28px rgba(30, 20, 14, 0.18);
+}
+
+/* Beveled Glacial Ice Slab */
+.ic-rink {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--ic-cols, 6), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--ic-rows, 6), minmax(0, 1fr));
+  aspect-ratio: var(--ic-cols, 6) / var(--ic-rows, 6);
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.45) 0%, transparent 38%, rgba(255, 255, 255, 0.18) 62%, transparent 80%),
+    linear-gradient(180deg, #dcf3fc 0%, #bfe4f6 100%);
+  border: 3px solid #82c8e8;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.65);
+}
+
+.ic-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  margin: 0;
+  border: 1px solid rgba(125, 195, 228, 0.48);
+  background: transparent;
+  cursor: default;
+  appearance: none;
+  min-width: 0;
+  min-height: 0;
+  touch-action: manipulation;
+}
+
+.ic-cell[data-kind="ice"][data-editable="true"] {
+  cursor: pointer;
+}
+
+.ic-cell[data-kind="ice"][data-editable="true"]:hover {
+  background: rgba(255, 255, 255, 0.46);
+  box-shadow: inset 0 0 0 2px rgba(239, 68, 68, 0.45);
+}
+
+.ic-cell:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: -3px;
+  z-index: 4;
+}
+
+.ic-cell[data-hint-target="true"] {
+  background: rgba(254, 243, 199, 0.55);
+  box-shadow: inset 0 0 0 3px #d97706;
+  z-index: 3;
+}
+
+/* Espresso Counter Obstacles */
+.ic-obstacle-block {
+  width: 82%;
+  height: 82%;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #6e452e 0%, #442818 100%);
+  border: 2px solid #26140b;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 217, 173, 0.28),
+    0 3px 6px rgba(15, 23, 42, 0.25);
+}
+
+.ic-start-mark {
+  font: 800 0.6rem/1 var(--daily-mono, monospace);
+  letter-spacing: 0.6px;
+  color: #0369a1;
+  opacity: 0.65;
+  padding: 2px 5px;
+  border-radius: 4px;
+  border: 1px dashed rgba(3, 105, 161, 0.35);
+}
+
+/* Star Coaster */
+.ic-star-coaster {
+  width: 82%;
+  height: 82%;
+  display: grid;
+  place-items: center;
+}
+
+.ic-star-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ic-star-halo {
+  fill: rgba(254, 243, 199, 0.45);
+  stroke: #d97706;
+  stroke-width: 1.3;
+  stroke-dasharray: 3 3;
+}
+
+.ic-star-poly {
+  fill: #fde68a;
+  stroke: #b45309;
+  stroke-width: 1.8;
+  transition: fill 200ms ease, filter 200ms ease;
+}
+
+.ic-star-core {
+  fill: #fef9c3;
+}
+
+.ic-cell[data-collected="true"] .ic-star-halo {
+  fill: rgba(251, 191, 36, 0.35);
+  stroke: #f59e0b;
+  stroke-dasharray: none;
+}
+
+.ic-cell[data-collected="true"] .ic-star-poly {
+  fill: #f59e0b;
+  stroke: #78350f;
+  filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.7));
+}
+
+/* Serving Mat Goal */
+.ic-goal-mat {
+  width: 86%;
+  height: 86%;
+  display: grid;
+  place-items: center;
+}
+
+.ic-goal-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ic-goal-outer {
+  fill: #5c3924;
+  stroke: #2c180d;
+  stroke-width: 2;
+}
+
+.ic-goal-ring {
+  fill: none;
+  stroke: #fbbf24;
+  stroke-width: 1.8;
+}
+
+.ic-goal-label {
+  fill: #fef3c7;
+  font: 850 9px/1 var(--daily-mono, monospace);
+}
+
+.ic-cell[data-kind="goal"][data-ready="true"] .ic-goal-outer {
+  fill: #0f766e;
+  stroke: #064e3b;
+}
+
+.ic-cell[data-kind="goal"][data-ready="true"] .ic-goal-ring {
+  stroke: #6ee7b7;
+  stroke-dasharray: none;
+}
+
+/* Coral Rubber Peg Pawn */
+.ic-peg-slot {
+  width: 84%;
+  height: 84%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.ic-peg-pawn {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.ic-peg-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Ice Skate Trail SVG */
+.ic-trail-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+}
+
+.ic-trail-outer {
+  stroke: #ffffff;
+  stroke-width: 18;
+  stroke-linecap: round;
+  stroke-opacity: 0.78;
+}
+
+.ic-trail-inner {
+  stroke: #38bdf8;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-opacity: 0.85;
+}
+
+/* Sliding Cocoa Mug Overlay */
+.ic-mug-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 3;
+  transition: transform 320ms cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+
+.ic-mug-token {
+  width: 84%;
+  height: 84%;
+  display: grid;
+  place-items: center;
+}
+
+.ic-mug-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 3px 4px rgba(15, 23, 42, 0.25));
+}
+
+/* D-Pad & Legend */
+.ic-controls-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+.ic-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 52px);
+  gap: 6px;
+  max-width: 196px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.ic-tilt-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 2px solid #0284c7;
+  background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+  color: #0c4a6e;
+  font-weight: 850;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #7dd3fc;
+  transition: transform 100ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.ic-tilt-btn--N { grid-column: 2; grid-row: 1; }
+.ic-tilt-btn--W { grid-column: 1; grid-row: 2; }
+.ic-tilt-btn--E { grid-column: 3; grid-row: 2; }
+.ic-tilt-btn--S { grid-column: 2; grid-row: 3; }
+
+.ic-tilt-btn:hover:not(:disabled) {
+  background: #bae6fd;
+  transform: translateY(-1px);
+}
+
+.ic-tilt-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #7dd3fc;
+}
+
+.ic-tilt-btn:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+.ic-tilt-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.ic-tilt-btn[data-hint-target="true"] {
+  border-color: #d97706;
+  background: #fef3c7;
+  color: #78350f;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35), 0 3px 0 #d97706;
+}
+
+.ic-tilt-arrow {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.ic-tilt-label {
+  font: 800 0.65rem/1 var(--daily-mono, monospace);
+}
+
+.ic-key-hint {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #475569;
+  text-align: center;
+}
+
+.ic-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 8px;
+  border-top: 1px dashed #cbd5e1;
+}
+
+.ic-legend-row {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #334155;
+}
+
+.ic-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Motion & Tactile FX */
+@media (prefers-reduced-motion: no-preference) {
+  .ic-peg-drop {
+    animation: ic-rubber-drop 260ms cubic-bezier(0.22, 1.45, 0.45, 1);
+  }
+  @keyframes ic-rubber-drop {
+    0% { transform: translateY(-10px) scale(0.85, 1.18); opacity: 0.5; }
+    55% { transform: translateY(2px) scale(1.16, 0.78); opacity: 1; }
+    100% { transform: none; }
+  }
+
+  .ic-trail-svg.ic-trail-active {
+    animation: ic-trail-fade 580ms ease-out both;
+  }
+  @keyframes ic-trail-fade {
+    0% { opacity: 0.92; }
+    100% { opacity: 0; }
+  }
+
+  .ic-bump-N { animation: ic-bump-n 280ms ease-out; }
+  .ic-bump-S { animation: ic-bump-s 280ms ease-out; }
+  .ic-bump-E { animation: ic-bump-e 280ms ease-out; }
+  .ic-bump-W { animation: ic-bump-w 280ms ease-out; }
+  @keyframes ic-bump-n { 0%,100%{transform:none} 35%{transform:translateY(-4px) scale(1.12,0.86)} }
+  @keyframes ic-bump-s { 0%,100%{transform:none} 35%{transform:translateY(4px) scale(1.12,0.86)} }
+  @keyframes ic-bump-e { 0%,100%{transform:none} 35%{transform:translateX(4px) scale(0.86,1.12)} }
+  @keyframes ic-bump-w { 0%,100%{transform:none} 35%{transform:translateX(-4px) scale(0.86,1.12)} }
+
+  .ic-star-brushed {
+    animation: ic-frost-glint 420ms ease-out;
+  }
+  @keyframes ic-frost-glint {
+    0%, 100% { filter: none; }
+    40% { filter: brightness(1.3) drop-shadow(0 0 6px #38bdf8); }
+  }
+
+  .ic-op-mug { animation: ic-op-glide 2.5s ease-in-out infinite; }
+  .ic-op-stop-ring { animation: ic-op-pulse 2.2s ease-in-out infinite; }
+  @keyframes ic-op-glide {
+    0%, 15% { transform: translateX(0); }
+    65%, 85% { transform: translateX(74px); }
+    100% { transform: translateX(0); }
+  }
+  @keyframes ic-op-pulse {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 1; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ic-mug-layer {
+    transition-duration: 240ms;
+    transition-timing-function: ease-out;
+  }
+}
+
+@media (max-width: 720px) {
+  .ic-root {
+    gap: 7px;
+  }
+  .ic-layout {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .ic-tray-frame {
+    padding: 6px;
+    border-radius: 13px;
+    max-width: 344px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .ic-controls-panel {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .ic-dpad {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 46px;
+    max-width: 100%;
+  }
+  .ic-tilt-btn--N,
+  .ic-tilt-btn--W,
+  .ic-tilt-btn--S,
+  .ic-tilt-btn--E {
+    grid-column: auto;
+    grid-row: 1;
+  }
+  .ic-key-hint {
+    display: none;
+  }
+  .ic-legend {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 3px 10px;
+    padding-top: 6px;
+  }
+  .ic-legend-row {
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+}

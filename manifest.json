@@ -2,7 +2,7 @@
   "v": 1,
   "ok": true,
   "zeroRounds": true,
-  "assetPrefix": "v0.1.0",
+  "assetPrefix": "v0.1.1",
   "puzzles": [
     {
       "id": "blur-the-survey",
@@ -25,7 +25,7 @@
       "resetPolicy": "free",
       "moduleUrl": "../puzzles/blur-the-survey/index.mjs",
       "styleUrls": [
-        "./v0.1.0/puzzles/blur-the-survey/styles.css"
+        "./v0.1.1/puzzles/blur-the-survey/styles.css"
       ],
       "packs": []
     },
@@ -50,7 +50,7 @@
       "resetPolicy": "free",
       "moduleUrl": "../puzzles/priority-rule-gate/index.mjs",
       "styleUrls": [
-        "./v0.1.0/puzzles/priority-rule-gate/styles.css"
+        "./v0.1.1/puzzles/priority-rule-gate/styles.css"
       ],
       "packs": []
     },
@@ -75,9 +75,10 @@
       "resetPolicy": "free",
       "moduleUrl": "../puzzles/backup-loop/index.mjs",
       "styleUrls": [
-        "./v0.1.0/puzzles/backup-loop/styles.css"
+        "./v0.1.1/puzzles/backup-loop/styles.css"
       ],
-      "packs": []
+      "packs": [],
+      "artUrl": "../puzzles/backup-loop/art.mjs"
     },
     {
       "id": "spoofed-radar",
@@ -100,9 +101,10 @@
       "resetPolicy": "free",
       "moduleUrl": "../puzzles/spoofed-radar/index.mjs",
       "styleUrls": [
-        "./v0.1.0/puzzles/spoofed-radar/styles.css"
+        "./v0.1.1/puzzles/spoofed-radar/styles.css"
       ],
-      "packs": []
+      "packs": [],
+      "artUrl": "../puzzles/spoofed-radar/art.mjs"
     },
     {
       "id": "breach-quarantine",
@@ -125,7 +127,7 @@
       "resetPolicy": "free",
       "moduleUrl": "../puzzles/breach-quarantine/index.mjs",
       "styleUrls": [
-        "./v0.1.0/puzzles/breach-quarantine/styles.css"
+        "./v0.1.1/puzzles/breach-quarantine/styles.css"
       ],
       "packs": []
     },
@@ -150,7 +152,7 @@
       "resetPolicy": "free",
       "moduleUrl": "../puzzles/who-rang-the-gym-bell/index.mjs",
       "styleUrls": [
-        "./v0.1.0/puzzles/who-rang-the-gym-bell/styles.css"
+        "./v0.1.1/puzzles/who-rang-the-gym-bell/styles.css"
       ],
       "packs": []
     },
@@ -175,7 +177,7 @@
       "resetPolicy": "free",
       "moduleUrl": "../puzzles/backstage-switchboard/index.mjs",
       "styleUrls": [
-        "./v0.1.0/puzzles/backstage-switchboard/styles.css"
+        "./v0.1.1/puzzles/backstage-switchboard/styles.css"
       ],
       "packs": []
     },
@@ -200,7 +202,7 @@
       "resetPolicy": "preserve-irreversible",
       "moduleUrl": "../puzzles/bouncer-bot/index.mjs",
       "styleUrls": [
-        "./v0.1.0/puzzles/bouncer-bot/styles.css"
+        "./v0.1.1/puzzles/bouncer-bot/styles.css"
       ],
       "packs": []
     },
@@ -210,7 +212,7 @@
       "catalogNo": 19,
       "status": "live",
       "title": "Cipher Trays",
-      "rolePrompt": "Place the Key badges on the Inner Ring and turn its A-Z wheel to unlock the key rule. Use that rule to set the Outer Ring, sort theme badges into sectors, and beat the spin budget.",
+      "rolePrompt": "Spin or drag the cipher wheel freely to live-decode word badges, sort each theme into its tray, and lock all categories in as few checks as possible.",
       "supportsHint": true,
       "hintPlacement": "inline",
       "solutionMode": "unique-solution",
@@ -225,7 +227,7 @@
       "resetPolicy": "free",
       "moduleUrl": "../puzzles/cipher-trays/index.mjs",
       "styleUrls": [
-        "./v0.1.0/puzzles/cipher-trays/styles.css"
+        "./v0.1.1/puzzles/cipher-trays/styles.css"
       ],
       "packs": []
     },
@@ -250,7 +252,7 @@
       "resetPolicy": "free",
       "moduleUrl": "../puzzles/slidewall/index.mjs",
       "styleUrls": [
-        "./v0.1.0/puzzles/slidewall/styles.css"
+        "./v0.1.1/puzzles/slidewall/styles.css"
       ],
       "packs": []
     },
@@ -275,7 +277,7 @@
       "resetPolicy": "free",
       "moduleUrl": "../puzzles/double-exposure-poster/index.mjs",
       "styleUrls": [
-        "./v0.1.0/puzzles/double-exposure-poster/styles.css"
+        "./v0.1.1/puzzles/double-exposure-poster/styles.css"
       ],
       "packs": []
     },
@@ -300,7 +302,7 @@
       "resetPolicy": "free",
       "moduleUrl": "../puzzles/mirror-ducks/index.mjs",
       "styleUrls": [
-        "./v0.1.0/puzzles/mirror-ducks/styles.css"
+        "./v0.1.1/puzzles/mirror-ducks/styles.css"
       ],
       "packs": []
     },
@@ -325,7 +327,7 @@
       "resetPolicy": "free",
       "moduleUrl": "../puzzles/laser-push/index.mjs",
       "styleUrls": [
-        "./v0.1.0/puzzles/laser-push/styles.css"
+        "./v0.1.1/puzzles/laser-push/styles.css"
       ],
       "packs": []
     },
@@ -350,7 +352,7 @@
       "resetPolicy": "free",
       "moduleUrl": "../puzzles/pneumatic-pod-post/index.mjs",
       "styleUrls": [
-        "./v0.1.0/puzzles/pneumatic-pod-post/styles.css"
+        "./v0.1.1/puzzles/pneumatic-pod-post/styles.css"
       ],
       "packs": []
     },
@@ -375,9 +377,88 @@
       "resetPolicy": "free",
       "moduleUrl": "../puzzles/gate-heights/index.mjs",
       "styleUrls": [
-        "./v0.1.0/puzzles/gate-heights/styles.css"
+        "./v0.1.1/puzzles/gate-heights/styles.css"
       ],
-      "packs": []
+      "packs": [],
+      "artUrl": "../puzzles/gate-heights/art.mjs"
+    },
+    {
+      "id": "ice-cafe-slide",
+      "slug": "ice-cafe-slide",
+      "catalogNo": 34,
+      "status": "live",
+      "title": "Ice Café Slide",
+      "rolePrompt": "Drop coral bumper pegs onto open ice, then tilt the tray so the cocoa mug stops cleanly on every star coaster before docking on the serving mat.",
+      "supportsHint": true,
+      "hintPlacement": "inline",
+      "solutionMode": "unique-solution",
+      "layout": {
+        "maxWidthPx": 900
+      },
+      "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\">\n  <rect x=\"3\" y=\"3\" width=\"42\" height=\"42\" rx=\"10\" fill=\"#42291c\" stroke=\"#1f120b\" stroke-width=\"2\" />\n  <rect x=\"7\" y=\"7\" width=\"34\" height=\"34\" rx=\"7\" fill=\"#bfe6f7\" stroke=\"#7ec8e8\" stroke-width=\"1.6\" />\n  <path d=\"M12 34 Q18 26 24 26 T35 16\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\" opacity=\"0.88\" />\n  <circle cx=\"33\" cy=\"29\" r=\"5\" fill=\"#ef4444\" stroke=\"#7f1d1d\" stroke-width=\"1.6\" />\n  <circle cx=\"31.5\" cy=\"27.5\" r=\"1.4\" fill=\"#fecaca\" />\n  <polygon points=\"34,10 35.6,13.6 39.4,14 36.4,16.4 37.2,20 34,18.1 30.8,20 31.6,16.4 28.6,14 32.4,13.6\" fill=\"#fbbf24\" stroke=\"#92400e\" stroke-width=\"1.2\" stroke-linejoin=\"round\" />\n  <g transform=\"translate(17 24)\">\n    <rect x=\"-7\" y=\"-5\" width=\"13\" height=\"12\" rx=\"3\" fill=\"#1e3a5f\" stroke=\"#0f172a\" stroke-width=\"1.6\" />\n    <path d=\"M6 -2 C10 -2 10 4 6 4\" fill=\"none\" stroke=\"#1e3a5f\" stroke-width=\"2.2\" stroke-linecap=\"round\" />\n    <ellipse cx=\"-0.5\" cy=\"-4.5\" rx=\"5.2\" ry=\"1.8\" fill=\"#d6a16b\" />\n    <path d=\"M-3 -9 Q-2 -12 -3.5 -14 M1 -9 Q2.5 -12 1 -14\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.3\" stroke-linecap=\"round\" />\n  </g>\n</svg>",
+      "theme": "light",
+      "backdrop": "ic-cafe",
+      "requireDurableSave": false,
+      "undoPolicy": "shell",
+      "resetPolicy": "free",
+      "moduleUrl": "../puzzles/ice-cafe-slide/index.mjs",
+      "styleUrls": [
+        "./v0.1.1/puzzles/ice-cafe-slide/styles.css"
+      ],
+      "packs": [],
+      "artUrl": "../puzzles/ice-cafe-slide/art.mjs"
+    },
+    {
+      "id": "pane-flood",
+      "slug": "pane-flood",
+      "catalogNo": 35,
+      "status": "live",
+      "title": "Pane Flood",
+      "rolePrompt": "Flood your stained-glass island outward from the star medallion by choosing a bordering pattern. Bridge distant wings in the fewest floods to match Par.",
+      "supportsHint": true,
+      "hintPlacement": "inline",
+      "solutionMode": "unique-optimum",
+      "layout": {
+        "maxWidthPx": 860
+      },
+      "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\">\n  <rect x=\"3\" y=\"3\" width=\"42\" height=\"42\" rx=\"10\" fill=\"#1e2d3d\" stroke=\"#0f172a\" stroke-width=\"2\" />\n  <polygon points=\"7,7 25,7 21,21 7,19\" fill=\"#14b8a6\" stroke=\"#1e2d3d\" stroke-width=\"2.4\" stroke-linejoin=\"round\" />\n  <polygon points=\"25,7 41,7 41,22 21,21\" fill=\"#f59e0b\" stroke=\"#1e2d3d\" stroke-width=\"2.4\" stroke-linejoin=\"round\" />\n  <polygon points=\"7,19 21,21 17,41 7,41\" fill=\"#f43f5e\" stroke=\"#1e2d3d\" stroke-width=\"2.4\" stroke-linejoin=\"round\" />\n  <polygon points=\"21,21 41,22 41,41 17,41\" fill=\"#3b82f6\" stroke=\"#1e2d3d\" stroke-width=\"2.4\" stroke-linejoin=\"round\" />\n  <line x1=\"10\" y1=\"16\" x2=\"18\" y2=\"9\" stroke=\"#99f6e4\" stroke-width=\"1.4\" stroke-linecap=\"round\" />\n  <line x1=\"15\" y1=\"18\" x2=\"22\" y2=\"11\" stroke=\"#99f6e4\" stroke-width=\"1.4\" stroke-linecap=\"round\" />\n  <circle cx=\"30\" cy=\"13\" r=\"1.7\" fill=\"#fef3c7\" />\n  <circle cx=\"36\" cy=\"16\" r=\"1.7\" fill=\"#fef3c7\" />\n  <circle cx=\"13\" cy=\"30\" r=\"4\" fill=\"none\" stroke=\"#ffe4e6\" stroke-width=\"1.4\" />\n  <path d=\"M29 28 V36 M25 32 H33\" stroke=\"#dbeafe\" stroke-width=\"1.6\" stroke-linecap=\"round\" />\n  <circle cx=\"21\" cy=\"21\" r=\"4.8\" fill=\"#0f172a\" stroke=\"#fde047\" stroke-width=\"1.6\" />\n  <polygon points=\"21,17.2 22.1,19.9 24.8,21 22.1,22.1 21,24.8 19.9,22.1 17.2,21 19.9,19.9\" fill=\"#fde047\" />\n</svg>",
+      "theme": "light",
+      "backdrop": "pf-atelier",
+      "requireDurableSave": false,
+      "undoPolicy": "shell",
+      "resetPolicy": "free",
+      "moduleUrl": "../puzzles/pane-flood/index.mjs",
+      "styleUrls": [
+        "./v0.1.1/puzzles/pane-flood/styles.css"
+      ],
+      "packs": [],
+      "artUrl": "../puzzles/pane-flood/art.mjs"
+    },
+    {
+      "id": "sky-balance-mobile",
+      "slug": "sky-balance-mobile",
+      "catalogNo": 36,
+      "status": "live",
+      "title": "Sky-Balance Mobile",
+      "rolePrompt": "Hang weights from the tray onto the mobile hooks so every crossbar balances level by leverage. Watch how lower sub-beams pull the bar above them.",
+      "supportsHint": true,
+      "hintPlacement": "inline",
+      "solutionMode": "unique-solution",
+      "layout": {
+        "maxWidthPx": 900
+      },
+      "iconSvg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\">\n  <rect x=\"3\" y=\"3\" width=\"42\" height=\"42\" rx=\"10\" fill=\"#a8c6dc\" stroke=\"#1e3a5f\" stroke-width=\"2\" />\n  <path d=\"M8 31 Q13 26 20 29 Q24 23 32 27 Q38 26 42 31 V42 H8 Z\" fill=\"#dceaf4\" opacity=\"0.72\" />\n  <line x1=\"24\" y1=\"6\" x2=\"24\" y2=\"14\" stroke=\"#1e293b\" stroke-width=\"2\" stroke-linecap=\"round\" />\n  <line x1=\"11\" y1=\"16\" x2=\"37\" y2=\"13\" stroke=\"#1e293b\" stroke-width=\"3\" stroke-linecap=\"round\" />\n  <circle cx=\"24\" cy=\"14.5\" r=\"3\" fill=\"#f59e0b\" stroke=\"#1e293b\" stroke-width=\"1.4\" />\n  <line x1=\"13\" y1=\"16\" x2=\"13\" y2=\"27\" stroke=\"#334155\" stroke-width=\"1.6\" />\n  <circle cx=\"13\" cy=\"31\" r=\"6\" fill=\"#f59e0b\" stroke=\"#1e293b\" stroke-width=\"1.8\" />\n  <line x1=\"35\" y1=\"13.5\" x2=\"35\" y2=\"22\" stroke=\"#334155\" stroke-width=\"1.6\" />\n  <line x1=\"27\" y1=\"22\" x2=\"41\" y2=\"22\" stroke=\"#1e293b\" stroke-width=\"2.4\" stroke-linecap=\"round\" />\n  <circle cx=\"35\" cy=\"22\" r=\"2.2\" fill=\"#f59e0b\" stroke=\"#1e293b\" stroke-width=\"1.2\" />\n  <line x1=\"28\" y1=\"22\" x2=\"28\" y2=\"31\" stroke=\"#334155\" stroke-width=\"1.4\" />\n  <polygon points=\"28,29 33,34 28,39 23,34\" fill=\"#ef4444\" stroke=\"#1e293b\" stroke-width=\"1.6\" />\n  <line x1=\"40\" y1=\"22\" x2=\"40\" y2=\"30\" stroke=\"#334155\" stroke-width=\"1.4\" />\n  <polygon points=\"40,29 44,36 36,36\" fill=\"#1e3a5f\" stroke=\"#0f172a\" stroke-width=\"1.5\" />\n</svg>",
+      "theme": "light",
+      "backdrop": "sbm-sky",
+      "requireDurableSave": false,
+      "undoPolicy": "shell",
+      "resetPolicy": "preserve-irreversible",
+      "moduleUrl": "../puzzles/sky-balance-mobile/index.mjs",
+      "styleUrls": [
+        "./v0.1.1/puzzles/sky-balance-mobile/styles.css"
+      ],
+      "packs": [],
+      "artUrl": "../puzzles/sky-balance-mobile/art.mjs"
     }
   ]
 }
